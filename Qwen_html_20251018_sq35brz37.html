@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Тока бока игра в кальмара</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    body, html {
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .container {
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 90%;
+      z-index: 10;
+    }
+    h1 {
+      color: #ff2a6d;
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+    .join-btn {
+      background: #ff2a6d;
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      font-size: 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(255, 42, 109, 0.4);
+      transition: all 0.2s;
+    }
+
+    /* Скример */
+    #screamer {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      z-index: 999;
+    }
+    #screamer img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 Тока бока игра в кальмара 🦑</h1>
+    <button class="join-btn" id="joinBtn">Присоединиться к игре</button>
+  </div>
+
+  <div id="screamer">
+    <img src="https://media1.tenor.com/m/HMtY33kDWFwAAAAC/donk.gif" alt="СМЭРТЬ">
+  </div>
+
+  <!-- Звук (зацикленный) -->
+  <audio id="screamAudio" loop preload="auto">
+    <source src="scream.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const joinBtn = document.getElementById('joinBtn');
+    const screamer = document.getElementById('screamer');
+    const audio = document.getElementById('screamAudio');
+
+    joinBtn.addEventListener('click', () => {
+      // Пытаемся проиграть звук — и зациклить его
+      audio.volume = 1.0;
+      audio.play().catch(e => {
+        console.warn("Браузер не дал включить звук автоматически. Но GIF всё равно выстрелил.");
+      });
+
+      // Показываем скример
+      screamer.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+
+      // Вибрация для полного эффекта
+      if (navigator.vibrate) navigator.vibrate([500, 200, 500]);
+    });
+  </script>
+</body>
+</html>
